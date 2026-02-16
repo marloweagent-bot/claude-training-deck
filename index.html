@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude for E-Commerce Teams</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #0a0a0a;
+            color: #fafafa;
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+        .deck {
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .slide {
+            display: none;
+            height: 100vh;
+            padding: 60px 80px;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .slide.active {
+            display: flex;
+        }
+        
+        .slide-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #a78bfa;
+            margin-bottom: 16px;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #a78bfa 0%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 32px;
+        }
+        
+        h3 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #a78bfa;
+        }
+        
+        p {
+            font-size: 1.5rem;
+            color: #a1a1a1;
+            line-height: 1.6;
+            max-width: 900px;
+        }
+        
+        p.large {
+            font-size: 2rem;
+            color: #d4d4d4;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #666;
+        }
+        
+        ul {
+            list-style: none;
+            font-size: 1.5rem;
+        }
+        
+        li {
+            padding: 16px 0;
+            border-bottom: 1px solid #222;
+            color: #d4d4d4;
+        }
+        
+        li:last-child {
+            border-bottom: none;
+        }
+        
+        li strong {
+            color: #fafafa;
+        }
+        
+        .emoji {
+            margin-right: 12px;
+        }
+        
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-top: 40px;
+        }
+        
+        .comparison-box {
+            padding: 40px;
+            border-radius: 16px;
+        }
+        
+        .comparison-box.bad {
+            background: #1a1a1a;
+            border: 1px solid #333;
+        }
+        
+        .comparison-box.good {
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.15) 0%, rgba(244, 114, 182, 0.15) 100%);
+            border: 1px solid #a78bfa;
+        }
+        
+        .comparison-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 16px;
+            color: #666;
+        }
+        
+        .comparison-box.good .comparison-label {
+            color: #a78bfa;
+        }
+        
+        .comparison-box h3 {
+            font-size: 1.25rem;
+            color: #fafafa;
+            margin-bottom: 12px;
+        }
+        
+        .comparison-box p {
+            font-size: 1.125rem;
+        }
+        
+        .code-block {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 24px 32px;
+            font-family: 'SF Mono', monospace;
+            font-size: 1.125rem;
+            color: #a78bfa;
+            margin: 24px 0;
+            line-height: 1.6;
+        }
+        
+        .use-case-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+        }
+        
+        .use-case-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 28px;
+        }
+        
+        .use-case-card h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #fafafa;
+        }
+        
+        .use-case-card p {
+            font-size: 1rem;
+            color: #888;
+            line-height: 1.5;
+        }
+        
+        .mistake-list {
+            margin-top: 32px;
+        }
+        
+        .mistake-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px 0;
+        }
+        
+        .mistake-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .tip-box {
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.1) 0%, rgba(244, 114, 182, 0.1) 100%);
+            border: 1px solid #a78bfa;
+            border-radius: 16px;
+            padding: 32px 40px;
+            margin-top: 40px;
+        }
+        
+        .tip-box h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #a78bfa;
+            margin-bottom: 12px;
+        }
+        
+        .tip-box p {
+            font-size: 1.25rem;
+            color: #d4d4d4;
+        }
+        
+        /* Navigation */
+        .nav {
+            position: fixed;
+            bottom: 32px;
+            right: 40px;
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+        }
+        
+        .nav button {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid #333;
+            background: #1a1a1a;
+            color: #fafafa;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .nav button:hover {
+            background: #333;
+            border-color: #a78bfa;
+        }
+        
+        .progress {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #222;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #a78bfa 0%, #f472b6 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .slide-number {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            font-size: 0.875rem;
+            color: #444;
+        }
+        
+        /* Title slide special */
+        .slide.title-slide {
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .slide.title-slide h1 {
+            font-size: 5rem;
+        }
+        
+        .logo-row {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            margin-top: 48px;
+            opacity: 0.5;
+        }
+        
+        @media (max-width: 900px) {
+            .slide {
+                padding: 40px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+            
+            .use-case-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="deck">
+        <!-- Slide 1: Title -->
+        <div class="slide title-slide active">
+            <div class="slide-label">Team Training</div>
+            <h1>Claude for E-Commerce</h1>
+            <p class="subtitle">How to 10x your leverage with AI</p>
+        </div>
+        
+        <!-- Slide 2: The Shift -->
+        <div class="slide">
+            <div class="slide-label">Mindset</div>
+            <h2>This isn't Google.</h2>
+            <p class="large">Claude is a thinking partner that gets better the more context you give it.</p>
+            
+            <div class="comparison">
+                <div class="comparison-box bad">
+                    <div class="comparison-label">Old Way</div>
+                    <h3>Ask a question, get an answer</h3>
+                    <p>Treating AI like a search engine. Quick queries, generic outputs.</p>
+                </div>
+                <div class="comparison-box good">
+                    <div class="comparison-label">New Way</div>
+                    <h3>Give context, collaborate on a problem</h3>
+                    <p>Treating AI like a smart colleague. Rich context, refined outputs.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 3: Context -->
+        <div class="slide">
+            <div class="slide-label">Fundamentals</div>
+            <h2>Context is everything.</h2>
+            
+            <div class="comparison">
+                <div class="comparison-box bad">
+                    <div class="comparison-label">❌ Vague</div>
+                    <p>"Write an email to a vendor"</p>
+                </div>
+                <div class="comparison-box good">
+                    <div class="comparison-label">✓ Contextual</div>
+                    <p>"Write an email to our 3PL (MasonHub) asking about the delayed shipment for order #4521. Tone should be firm but collaborative. We need resolution by Friday or we miss pre-orders."</p>
+                </div>
+            </div>
+            
+            <div class="tip-box">
+                <h4>The Rule</h4>
+                <p>If a smart new hire would need that info to do the task, Claude needs it too.</p>
+            </div>
+        </div>
+        
+        <!-- Slide 4: Projects -->
+        <div class="slide">
+            <div class="slide-label">Fundamentals</div>
+            <h2>Projects = Persistent Memory</h2>
+            <p>Stop re-explaining your business every conversation.</p>
+            
+            <ul style="margin-top: 40px;">
+                <li><span class="emoji">📁</span><strong>Create a project</strong> for each workstream (Q1 Campaign, Vendor Management, Product Launch)</li>
+                <li><span class="emoji">📄</span><strong>Upload docs</strong> — Claude remembers them across conversations</li>
+                <li><span class="emoji">🧠</span><strong>Build context over time</strong> — the project gets smarter as you use it</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 5: Artifacts -->
+        <div class="slide">
+            <div class="slide-label">Fundamentals</div>
+            <h2>Artifacts = Usable Outputs</h2>
+            <p>Ask for "an artifact" when you want something you can copy, export, or use directly.</p>
+            
+            <ul style="margin-top: 40px;">
+                <li><span class="emoji">📧</span>Email drafts</li>
+                <li><span class="emoji">📋</span>SOPs and process docs</li>
+                <li><span class="emoji">📊</span>Spreadsheet formulas</li>
+                <li><span class="emoji">📅</span>Content calendars</li>
+                <li><span class="emoji">📝</span>Templates you can reuse</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 6: Marketing Use Cases -->
+        <div class="slide">
+            <div class="slide-label">Marketing</div>
+            <h2>Marketing Use Cases</h2>
+            
+            <div class="use-case-grid">
+                <div class="use-case-card">
+                    <h4>📧 Email/SMS Copy</h4>
+                    <p>"Here's our top-performing abandoned cart email. Write 3 variations with different hooks."</p>
+                </div>
+                <div class="use-case-card">
+                    <h4>📱 Ad Copy</h4>
+                    <p>"We're running Meta ads for [product]. Give me 5 headline/primary text combinations."</p>
+                </div>
+                <div class="use-case-card">
+                    <h4>📈 Campaign Analysis</h4>
+                    <p>Paste your export → "What patterns do you see? What's underperforming and why?"</p>
+                </div>
+                <div class="use-case-card">
+                    <h4>🔍 Competitor Research</h4>
+                    <p>"Analyze this competitor. What's their positioning? What gap can we own?"</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 7: Marketing Example -->
+        <div class="slide">
+            <div class="slide-label">Marketing</div>
+            <h2>Example Prompt</h2>
+            
+            <div class="code-block">
+                "Here's a CSV export of our last 30 days of Meta ads performance.<br><br>
+                [paste data]<br><br>
+                Which ad sets are underperforming relative to spend?<br>
+                What creative patterns do you see in the winners vs losers?<br>
+                Give me 3 specific recommendations for next week."
+            </div>
+            
+            <div class="tip-box">
+                <h4>Pro tip</h4>
+                <p>Chain your requests: analyze → recommend → draft the brief — all in one go.</p>
+            </div>
+        </div>
+        
+        <!-- Slide 8: Operations Use Cases -->
+        <div class="slide">
+            <div class="slide-label">Operations</div>
+            <h2>Operations Use Cases</h2>
+            
+            <div class="use-case-grid">
+                <div class="use-case-card">
+                    <h4>📬 Vendor Communication</h4>
+                    <p>"Draft an email to [supplier] about [issue]. Be direct and professional."</p>
+                </div>
+                <div class="use-case-card">
+                    <h4>📋 SOP Creation</h4>
+                    <p>"I'll describe our process. Turn it into a step-by-step SOP a new hire could follow."</p>
+                </div>
+                <div class="use-case-card">
+                    <h4>📊 Data Analysis</h4>
+                    <p>Paste data → "What's the insight here? What should I pay attention to?"</p>
+                </div>
+                <div class="use-case-card">
+                    <h4>🧩 Problem Solving</h4>
+                    <p>"Here's the situation. What are my options? What are the tradeoffs?"</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 9: Operations Example -->
+        <div class="slide">
+            <div class="slide-label">Operations</div>
+            <h2>Example Prompt</h2>
+            
+            <div class="code-block">
+                "Our 3PL just told us shipment #4521 is delayed 2 weeks.<br><br>
+                847 pre-orders are affected. Our backup supplier quoted +18% cost.<br><br>
+                What are my options here?<br>
+                What should I consider before deciding?<br>
+                Draft an email to customers if we decide to be proactive about it."
+            </div>
+        </div>
+        
+        <!-- Slide 10: Power Moves -->
+        <div class="slide">
+            <div class="slide-label">Advanced</div>
+            <h2>Power Moves</h2>
+            
+            <ul>
+                <li><span class="emoji">🔗</span><strong>Chain requests:</strong> "First analyze this, then based on your analysis, draft the email, then give me 3 subject lines"</li>
+                <li><span class="emoji">🪞</span><strong>Get feedback on YOUR work:</strong> "Here's my draft. What's weak? What's missing?"</li>
+                <li><span class="emoji">📞</span><strong>Prep for calls:</strong> "I have a call with [person] about [topic]. What should I ask? What should I watch for?"</li>
+                <li><span class="emoji">📑</span><strong>Build templates:</strong> "Create a reusable template for [task type]" → save in your Project</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 11: Common Mistakes -->
+        <div class="slide">
+            <div class="slide-label">Watch Out</div>
+            <h2>Common Mistakes</h2>
+            
+            <ul class="mistake-list">
+                <li><span class="mistake-icon">❌</span><strong>Being too vague</strong> — Claude can't read your mind</li>
+                <li><span class="mistake-icon">❌</span><strong>Not uploading context docs</strong> — you're making it work blind</li>
+                <li><span class="mistake-icon">❌</span><strong>Accepting first output</strong> — push back, ask for revisions</li>
+                <li><span class="mistake-icon">❌</span><strong>Using it for factual lookup</strong> — it can be wrong, verify important facts</li>
+                <li><span class="mistake-icon">❌</span><strong>Forgetting Projects exist</strong> — stop re-explaining your business</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 12: Homework -->
+        <div class="slide">
+            <div class="slide-label">Action</div>
+            <h2>Your Homework</h2>
+            
+            <p class="large" style="margin-bottom: 40px;">Pick ONE recurring task you do every week.</p>
+            
+            <ul>
+                <li><span class="emoji">1️⃣</span>Build a Claude workflow for it</li>
+                <li><span class="emoji">2️⃣</span>Create a Project with relevant context docs</li>
+                <li><span class="emoji">3️⃣</span>Run it for real this week</li>
+                <li><span class="emoji">4️⃣</span>Share what worked (and what didn't) at next team meeting</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 13: Close -->
+        <div class="slide title-slide">
+            <h2>The goal isn't to use AI.</h2>
+            <h1>The goal is to do more<br>with less effort.</h1>
+            <p class="subtitle" style="margin-top: 32px;">Questions?</p>
+        </div>
+    </div>
+    
+    <div class="nav">
+        <button onclick="prevSlide()">←</button>
+        <button onclick="nextSlide()">→</button>
+    </div>
+    
+    <div class="progress">
+        <div class="progress-bar" id="progress"></div>
+    </div>
+    
+    <div class="slide-number" id="slideNumber">1 / 13</div>
+    
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            // Update progress
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+            document.getElementById('slideNumber').textContent = (currentSlide + 1) + ' / ' + totalSlides;
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+        
+        // Touch navigation
+        let touchStartX = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+        });
+        document.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].clientX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) nextSlide();
+                else prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>
